@@ -14,34 +14,99 @@ A Next.js project with TypeScript, Tailwind CSS, and Drizzle ORM for managing me
 
 ### Prerequisites
 
-- Node.js 18+ 
-- npm
+- **Node.js 18+** (20.x or 22.x recommended)
+- **pnpm** (install via `npm install -g pnpm` or see [pnpm.io](https://pnpm.io/installation))
+
+> **Note**: Python and C++ build tools are **only needed in rare cases** (uncommon Node.js versions or architectures). For most users with Node.js 18/20/22 on Windows/macOS/Linux x64, prebuilt binaries are automatically used and no build tools are required.
 
 ### Installation
 
-1. Install dependencies:
+1. **Clone the repository** (if you haven't already):
 ```bash
-npm install
+git clone <your-repo-url>
+cd test-project
 ```
 
-2. Set up the database:
+2. **Install dependencies**:
 ```bash
-# Generate migration files
-npm run db:generate
+pnpm install
+```
 
-# Apply migrations
-npm run db:migrate
+> **Note**: The `postinstall` script will automatically rebuild the `better-sqlite3` native module for your system and Node.js version. This ensures compatibility across different platforms (Windows, macOS, Linux).
+
+3. **Set up the database**:
+```bash
+# Generate migration files (if schema changed)
+pnpm db:generate
+
+# Apply migrations to create tables
+pnpm db:migrate
 
 # Seed with sample data
-npm run db:seed
+pnpm db:seed
 ```
 
-3. Start the development server:
+4. **Start the development server**:
 ```bash
-npm run dev
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+### Troubleshooting
+
+#### Native Module Build Errors
+
+If you encounter errors related to `better-sqlite3` during installation, you may need to install build tools:
+
+**Windows:**
+```bash
+# Option 1: Install via Node.js installer with "Tools for Native Modules"
+# Option 2: Install manually
+npm install --global windows-build-tools
+
+# Then rebuild the module
+pnpm rebuild better-sqlite3
+```
+
+**macOS:**
+```bash
+# Install Xcode Command Line Tools
+xcode-select --install
+
+# Then rebuild the module
+pnpm rebuild better-sqlite3
+```
+
+**Linux:**
+```bash
+# Install build tools (Ubuntu/Debian)
+sudo apt-get install build-essential python3
+
+# Or on Fedora/RHEL
+sudo dnf install gcc gcc-c++ make python3
+
+# Then rebuild the module
+pnpm rebuild better-sqlite3
+```
+
+#### Database Connection Issues
+
+If you see "Cannot find module" or database connection errors:
+- Ensure the `sqlite.db` file exists in the project root
+- Run `pnpm db:migrate` to create the database
+- Restart your development server
+
+#### Permission Issues (Linux/macOS)
+
+If you encounter permission errors:
+```bash
+# Fix ownership
+sudo chown -R $USER:$USER node_modules
+
+# Rebuild
+pnpm rebuild better-sqlite3
+```
 
 ## Database
 
@@ -57,10 +122,10 @@ The project uses SQLite with Drizzle ORM. The database includes a `products` tab
 
 ### Database Scripts
 
-- `npm run db:generate` - Generate migration files from schema changes
-- `npm run db:migrate` - Apply migrations to database
-- `npm run db:studio` - Open Drizzle Studio (visual database manager)
-- `npm run db:seed` - Populate database with sample merchandise data
+- `pnpm db:generate` - Generate migration files from schema changes
+- `pnpm db:migrate` - Apply migrations to database
+- `pnpm db:studio` - Open Drizzle Studio (visual database manager)
+- `pnpm db:seed` - Populate database with sample merchandise data
 
 ## API Documentation
 
