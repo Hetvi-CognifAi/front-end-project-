@@ -23,7 +23,7 @@ A Next.js project with TypeScript, Tailwind CSS, and Drizzle ORM for managing me
 
 1. **Clone the repository** (if you haven't already):
 ```bash
-git clone <your-repo-url>
+git clone < your-repo-url >
 cd test-project
 ```
 
